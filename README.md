@@ -50,3 +50,41 @@ Each dataset added to `data/raw/` should be listed here with its download date a
 ## Licence
 
 The code in this repository is released under the MIT Licence (see [LICENSE](LICENSE)). Data remains under its original licence, as listed above.
+# Data
+
+Raw files are not stored in this repo (the largest is 210 MB). Download them into `data/raw/` using the steps below.
+
+## 1. OHID Fingertips: Public Health Outcomes Framework
+- **Where:** fingertips.phe.org.uk → Public Health Outcomes Framework → Data view: Download → Profile
+- **Settings:** Area type: Counties & UAs; Geography version: Counties & UAs (from Apr 2023); Group: Yorkshire and the Humber region
+- **Downloaded:** 13 Dec 2026
+
+| Saved as | Original name | What it is |
+|---|---|---|
+| `fingertips_phof_england.csv` | `indicators-CountiesUAsfromApr2023.data.csv` | All 153 upper-tier councils in England (210 MB) |
+| `fingertips_phof_yorkshire_humber.csv` | `indicators-CountiesUAsfromApr2023.data.csv` | The 15 Yorkshire and the Humber councils (34.7 MB) |
+| `fingertips_phof_definitions.csv` | `PublicHealthOutcomesFramework.metadata.csv` | Indicator definitions (1.4 MB) |
+
+- **Licence:** Open Government Licence v3.0
+- **Cite as:** Office for Health Improvement & Disparities. Public Health Profiles. 2026. https://fingertips.phe.org.uk © Crown copyright 2026
+- **Note:** Fingertips is being replaced by a new public health data service; check before future refreshes.
+- **Indicators used:** see `indicator_list.md`
+
+## 2. English Indices of Deprivation 2025
+- **Where:** gov.uk → "English indices of deprivation 2025"
+- **Published:** 30 Oct 2025; File 11 reissued 17 Nov 2025 (v2, corrects an ONS look-up error)
+- **Downloaded:** 12 Dec 2026
+
+| File | What it is |
+|---|---|
+| File 11 (upper tier, v2) | Summary measures for 153 upper-tier councils |
+| File 13 | Summary measures for 42 ICBs (2025 boundaries) |
+
+- **Licence:** Open Government Licence v3.0
+- **Cite as:** Ministry of Housing, Communities and Local Government. English Indices of Deprivation 2025.
+
+## Data issues noted
+- File 11 and File 13 column names have trailing spaces (e.g. `IMD - Average rank `). To be trimmed during cleaning.
+- File 13 notes contain a copy error (says "3793 BUAs"); the data covers 42 ICBs.
+- File 13 uses 2025 ICB boundaries. Some ICBs elsewhere merged in April 2026; the three Yorkshire and the Humber ICBs did not.
+- The IMD includes a Health domain (13.5%), so using it to predict health is partly circular. The Income domain is used as a check.

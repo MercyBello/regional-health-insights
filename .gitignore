@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Raw data: too big for GitHub. How to download it is in data/README.md
+data/raw/*
+!data/raw/.gitkeep
+
+# Power BI files
+*.pbix
